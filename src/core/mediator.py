@@ -2,6 +2,7 @@ from typing import Any, Dict, Type, TypeVar
 
 from src.application.use_cases.base import UseCase, UseCaseRequest
 
+
 Req = TypeVar("Req", bound=UseCaseRequest)
 Res = TypeVar("Res")
 
