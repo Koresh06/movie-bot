@@ -43,7 +43,7 @@ async def create_app():
     setup_dishka(container=container, router=dp, auto_inject=True)
 
     dp.include_routers(*get_all_routers())
-    # dp.include_routers(*get_all_dialogs())
+    dp.include_routers(*get_all_dialogs())
 
     setup_middlewares(dp=dp)
     setup_dialogs(dp)
