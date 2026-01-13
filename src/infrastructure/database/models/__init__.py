@@ -1,5 +1,7 @@
 __all__ = [
-    "User",
+    "UserModel",
+    "MovieModel",
 ]
 
-from .user import User
+from .user import UserModel
+from .movie import MovieModel
