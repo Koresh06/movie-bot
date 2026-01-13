@@ -1,8 +1,12 @@
 from dishka import Provider, provide, Scope
 
+from src.application.use_cases.movie.get_new import GetNewMoviesUseCase
+from src.application.use_cases.movie.search import SearchMoviesUseCase
 from src.application.use_cases.user.create import CreateUserUseCase
 from src.application.use_cases.user.get_by_tg_id import GetUserByTgIdUseCase
+
 from src.infrastructure.database.transaction_manager.base import TransactionManager
+from src.infrastructure.repositories.movie.base import BaseMovieRepository
 from src.infrastructure.repositories.user.base import BaseUserRepository
 
 
@@ -26,3 +30,17 @@ class UseCasesProvider(Provider):
         user_repository: BaseUserRepository,
     ) -> GetUserByTgIdUseCase:
         return GetUserByTgIdUseCase(user_repository=user_repository)
+
+    @provide
+    def sersh_movies_use_case(
+        self,
+        movie_repository: BaseMovieRepository,
+    ) -> SearchMoviesUseCase:
+        return SearchMoviesUseCase(movie_repository=movie_repository)
+    
+    @provide
+    def get_new_movies_use_case(
+        self,
+        movie_repository: BaseMovieRepository,
+    ) -> GetNewMoviesUseCase:
+        return GetNewMoviesUseCase(movie_repository=movie_repository)
