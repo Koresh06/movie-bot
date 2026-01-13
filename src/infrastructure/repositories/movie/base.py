@@ -1,0 +1,16 @@
+from typing import Protocol
+from uuid import UUID
+
+from src.domain.entities.movie import Movie
+
+
+class BaseMovieRepository(Protocol):
+    async def get_by_uuid(self, movie_uuid: UUID) -> Movie | None: ...
+
+    async def get_by_external_id(self, external_id: str) -> Movie | None: ...
+
+    async def searsh(self, query: str, *, limit: int, offset: int) -> list[Movie]: ...
+
+    async def get_new(self, *, limit: int, offset: int) -> list[Movie]: ...
+
+    async def add(self, movies: Movie) -> None: ...
