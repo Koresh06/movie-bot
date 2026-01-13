@@ -72,17 +72,20 @@ class KinopoiskClient:
     ) -> Dict[str, Any]:
         params = {"query": query, **filters}
         return await self._get("/movie/search", params=params)
+    
+    async def get_player_url(self, video_id: str) -> Dict[str, Any]:
+        return await self._get(f"/video/{video_id}/getPlayerURL")
 
 
-# if __name__ == "__main__":
-#     import asyncio
+if __name__ == "__main__":
+    import asyncio
 
-#     from src.core.config import settings
+    from src.core.config import settings
 
-#     async def main():
-#         client = KinopoiskClient(api_key=settings.movie_providers.kinopoisk.api_key)
-#         movie = await client.get_movie_by_id(9097909)
-#         print(movie)
-#         await client.close()
+    async def main():
+        client = KinopoiskClient(api_key=settings.movie_providers.kinopoisk.api_key)
+        movie = await client.get_movie_by_id(9097909)
+        print(movie)
+        await client.close()
 
-#     asyncio.run(main())
+    asyncio.run(main())
