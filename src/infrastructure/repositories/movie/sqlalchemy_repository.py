@@ -24,7 +24,7 @@ class SQLAlchemyMovieRepository(BaseMovieRepository):
         movie_model = result.scalar_one_or_none()
         return movie_model.to_entity() if movie_model else None
     
-    async def searsh(self, query: str, *, limit: int, offset: int) -> list[Movie]:
+    async def search(self, query: str, *, limit: int, offset: int) -> list[Movie]:
         stmt = (
             select(MovieModel)
             .where(MovieModel.title.ilike(f"%{query}%"))
@@ -51,3 +51,7 @@ class SQLAlchemyMovieRepository(BaseMovieRepository):
     async def add(self, movies: Movie) -> None:
         movie_model = MovieModel.from_entity(movies)
         self._session.add(movie_model)
+
+    async def save_many(self, movies: list[Movie]) -> None:
+        models = [MovieModel.from_entity(movie) for movie in movies]
+        self._session.add_all(models)
