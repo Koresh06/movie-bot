@@ -126,17 +126,17 @@ class OmdbClient:
 
 
 
-if __name__ == "__main__":
-    import asyncio
+# if __name__ == "__main__":
+#     import asyncio
 
-    from src.core.config import settings
+#     from src.core.config import settings
 
-    async def main():
-        client = OmdbClient(api_key=settings.movie_providers.omdb.api_key)
-        movie = await client.get_by_title("Spiderman")
-        print(movie)
-        print(f"https://www.imdb.com/title/{movie['imdbID']}")
+#     async def main():
+#         client = OmdbClient(api_key=settings.movie_providers.omdb.api_key)
+#         movie = await client.get_by_title("Spiderman")
+#         print(movie)
+#         print(f"https://www.imdb.com/title/{movie['imdbID']}")
 
-        await client.close()
+#         await client.close()
 
-    asyncio.run(main())
+#     asyncio.run(main())
