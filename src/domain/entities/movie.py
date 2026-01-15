@@ -1,13 +1,11 @@
 from dataclasses import dataclass
 from datetime import date, timedelta
-from uuid import UUID
 
 from .base import Entity
 
 
 @dataclass(kw_only=True)
 class Movie(Entity):
-    user_uuid: UUID
     external_id: str
     title: str
     description: str | None
