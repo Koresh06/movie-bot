@@ -8,6 +8,7 @@ from src.application.use_cases.user.get_by_tg_id import GetUserByTgIdRequest, Ge
 
 from src.application.use_cases.movie.search import SearchMoviesRequest, SearchMoviesUseCase
 from src.application.use_cases.movie.get_new import GetNewMoviesRequest, GetNewMoviesUseCase
+from src.application.use_cases.movie.get_player_url import GetMoviePlayerRequest, GetMoviePlayerUrlUseCase
 
 
 class MediatorProvider(Provider):
@@ -20,6 +21,7 @@ class MediatorProvider(Provider):
         get_user_by_tg_id_uc: GetUserByTgIdUseCase,
         search_movies_uc: SearchMoviesUseCase,
         get_new_movies_uc: GetNewMoviesUseCase,
+        get_movie_player_url_uc: GetMoviePlayerUrlUseCase,
     ) -> Mediator:
         mediator = Mediator()
 
@@ -30,5 +32,6 @@ class MediatorProvider(Provider):
         # movies
         mediator.register(SearchMoviesRequest, search_movies_uc)
         mediator.register(GetNewMoviesRequest, get_new_movies_uc)
+        mediator.register(GetMoviePlayerRequest, get_movie_player_url_uc)
 
         return mediator

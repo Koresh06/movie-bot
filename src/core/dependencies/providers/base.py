@@ -1,6 +1,7 @@
 from typing import AsyncGenerator
 from dishka import Provider, provide, Scope
 from sqlalchemy.ext.asyncio import AsyncSession
+from redis.asyncio import Redis
 
 from src.core.config import AppSettings
 from src.infrastructure.database.connection import async_session_maker
@@ -8,6 +9,7 @@ from src.infrastructure.database.transaction_manager.base import TransactionMana
 from src.infrastructure.database.transaction_manager.sqlalchemy import (
     SQLAlchemyTransactionManager,
 )
+from src.infrastructure.redis.connection import get_redis_client
 
 
 class BaseAppProvider(Provider):
@@ -33,9 +35,9 @@ class BaseAppProvider(Provider):
         return AppSettings()
 
     # REDIS
-    # @provide(scope=Scope.APP)
-    # def get_redis_client(self) -> Redis:
-    #     return get_redis_client()
+    @provide(scope=Scope.APP)
+    def get_redis_client(self) -> Redis:
+        return get_redis_client()
 
     # MESSAGE BROKER
     # @provide(scope=Scope.APP)
