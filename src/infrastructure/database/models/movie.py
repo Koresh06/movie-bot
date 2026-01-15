@@ -25,7 +25,6 @@ class MovieModel(BaseModel, CreatedAtMixin, UpdatedAtMixin):
         primary_key=True,
         unique=True,
     )
-    user_uuid: Mapped[UUID] = mapped_column(ForeignKey("users.uuid"))
     external_id: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     title: Mapped[str] = mapped_column(String(255), index=True)
     description: Mapped[str | None] = mapped_column(String, nullable=True)
@@ -39,16 +38,10 @@ class MovieModel(BaseModel, CreatedAtMixin, UpdatedAtMixin):
     release_date: Mapped[date] = mapped_column(Date)
     is_new: Mapped[bool] = mapped_column(Boolean, default=False)
 
-    user_rel: Mapped["UserModel"] = relationship(
-        "UserModel",
-        back_populates="movies_rel",
-    )
-
     @classmethod
     def from_entity(cls, movie: "Movie"):
         return cls(
             uuid=movie.uuid,
-            user_uuid=movie.user_uuid,
             external_id=movie.external_id,
             title=movie.title,
             description=movie.description,
@@ -61,7 +54,6 @@ class MovieModel(BaseModel, CreatedAtMixin, UpdatedAtMixin):
     def to_entity(self) -> "Movie":
         return Movie(
             uuid=self.uuid,
-            user_uuid=self.user_uuid,
             external_id=self.external_id,
             title=self.title,
             description=self.description,

@@ -26,13 +26,6 @@ class UserModel(BaseModel, CreatedAtMixin, UpdatedAtMixin):
     username: Mapped[str] = mapped_column(String, nullable=True)
     last_name: Mapped[str] = mapped_column(String, nullable=True)
 
-    movies_rel = relationship(
-        "MovieModel",
-        back_populates="user_rel",
-        cascade="all, delete-orphan",
-    )
-
-
     @classmethod
     def from_entity(cls, user: "User") -> "UserModel":
         return cls(
