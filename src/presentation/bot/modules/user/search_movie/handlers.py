@@ -1,14 +1,16 @@
 from typing import Any
+from uuid import UUID
 from dishka.integrations.aiogram_dialog import inject
 from dishka.integrations.aiogram import FromDishka
-from aiogram.types import Message
+from aiogram.types import Message, CallbackQuery
 from aiogram_dialog import DialogManager
+from aiogram_dialog.widgets.kbd import Select
 from aiogram_dialog.widgets.input import ManagedTextInput
 
 from src.application.dtos.movie import MovieDTO
 from src.application.mediator import Mediator
+from src.application.use_cases.movie.get_player_url import GetMoviePlayerRequest
 from src.application.use_cases.movie.search import SearchMoviesRequest
-from src.domain.entities import movie
 
 
 async def on_input_error(
@@ -38,3 +40,21 @@ async def success_movie_search_handler(
 
     await dialog_manager.next()
 
+@inject
+async def on_movie_selected(
+    callback: CallbackQuery,
+    widget: Select,
+    dialog_manager: DialogManager,
+    item_id: str,
+    mediator: FromDishka[Mediator],
+):
+    movies: list[MovieDTO] = dialog_manager.dialog_data["movies"]
+    movie = next(m for m in movies if m.uuid == UUID(item_id))
+
+    player_url: str = await mediator.handle(
+        GetMoviePlayerRequest(external_id=movie.external_id)
+    )
+
+    dialog_manager.dialog_data["selected_movie"] = movie
+    dialog_manager.dialog_data["player_url"] = player_url
+    await dialog_manager.next()
