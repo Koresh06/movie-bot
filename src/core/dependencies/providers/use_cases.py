@@ -1,5 +1,6 @@
 from dishka import Provider, provide, Scope
 
+from src.application.factories.player_provider_factory import MoviePlayerProviderFactory
 from src.application.services.cache.base import BaseCacheService
 from src.application.services.providers.base import ExternalMovieProvider
 from src.application.use_cases.movie.get_new import GetNewMoviesUseCase
@@ -9,7 +10,6 @@ from src.application.use_cases.user.create import CreateUserUseCase
 from src.application.use_cases.user.get_by_tg_id import GetUserByTgIdUseCase
 
 from src.infrastructure.database.transaction_manager.base import TransactionManager
-from src.infrastructure.http.vidsrc_embed.client import VidSrcEmbedClient
 from src.infrastructure.repositories.movie.base import BaseMovieRepository
 from src.infrastructure.repositories.user.base import BaseUserRepository
 
@@ -62,9 +62,9 @@ class UseCasesProvider(Provider):
     def get_movie_player_uc(
         self,
         movie_repository: BaseMovieRepository,
-        vidsrc_client: VidSrcEmbedClient,
+        player_provider_factory: MoviePlayerProviderFactory,
     ) -> GetMoviePlayerUrlUseCase:
         return GetMoviePlayerUrlUseCase(
             movie_repository=movie_repository,
-            vidsrc_client=vidsrc_client,
+            player_provider_factory=player_provider_factory
         )

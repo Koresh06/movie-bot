@@ -1,6 +1,5 @@
 from datetime import date
 from typing import Any, Dict
-from uuid import UUID
 
 from src.domain.entities.movie import Movie
 
